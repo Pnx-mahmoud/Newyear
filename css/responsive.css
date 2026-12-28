@@ -1,0 +1,143 @@
+/* ==========================================================================
+   THE LANGUAGE OF FLOWERS — Responsive Installation Layouts
+   ========================================================================== */
+
+@media (max-width: 819px) {
+  .music-toggle {
+    top: calc(0.8rem + env(safe-area-inset-top, 0px));
+    right: calc(0.8rem + env(safe-area-inset-right, 0px));
+  }
+
+  /* Scene 01: Envelope hitbox spans mobile canvas envelope */
+  .envelope-hitbox {
+    width: 82vw;
+    height: 52vw;
+  }
+
+  /* Scene 02: Centered airy mobile sky framing with iPhone/Android home-bar safe area */
+  .scene-garden {
+    align-items: center;
+    padding: calc(4.4rem + env(safe-area-inset-top, 0px)) 1rem calc(1.65rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cinema-type {
+    top: calc(clamp(3.3rem, 7vh, 4.4rem) + env(safe-area-inset-top, 0px));
+    font-size: 0.84rem;
+  }
+
+  .gift-bar {
+    top: calc(min(4.2vh, 36px) + 0.65rem);
+    gap: 0.45rem;
+    max-width: calc(100vw - 5.5rem);
+  }
+
+  .gb {
+    padding: 0.36rem 0.72rem;
+    font-size: 0.82rem;
+    min-height: 36px;
+  }
+
+  .bouquet-tag {
+    font-size: 0.74rem;
+    padding: 0.34rem 0.7rem 0.34rem 0.52rem;
+  }
+
+  .garden-header {
+    text-align: center;
+    max-width: 21rem;
+  }
+
+  .garden-title {
+    font-size: clamp(1.45rem, 6.2vw, 2.1rem);
+    letter-spacing: 0.12em;
+  }
+
+  .garden-subtitle {
+    margin: 0 auto;
+    font-size: 0.96rem;
+    max-width: 19rem;
+  }
+
+  .garden-guide {
+    font-size: 0.74rem;
+  }
+
+  .memory-counter {
+    font-size: 0.68rem;
+  }
+
+  .relive-story-btn {
+    font-size: 0.78rem;
+    padding: 0.22rem 0.68rem;
+    min-height: 30px;
+  }
+
+  .bouquet-tag {
+    font-size: 0.72rem;
+    padding: 0.32rem 0.64rem 0.32rem 0.48rem;
+    max-width: 44vw;
+    white-space: nowrap;
+  }
+
+  .keepsake-card {
+    padding: 1.75rem 1.3rem 1.5rem;
+    gap: 1.1rem;
+  }
+
+  .memory-whisper {
+    padding: 0.68rem 1rem 0.76rem;
+    max-width: min(88vw, 18rem);
+  }
+
+  /* Scene 03: Selected bouquet language whisper floats cleanly near bottom on mobile */
+  .phrase-inscription {
+    left: 50%;
+    top: auto;
+    bottom: clamp(4.8rem, 11vh, 6.2rem);
+    width: min(92vw, 24rem);
+    transform: translateX(-50%) translateY(14px);
+    padding: 1.15rem 1rem 0.85rem;
+  }
+
+  .phrase-inscription.is-open {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .insc-phrase {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+  }
+
+  /* Scene 04: Comfortable parchment padding on small screens */
+  .scene-letter {
+    padding: 2.6rem 0.85rem 2.2rem;
+  }
+
+  .parchment {
+    padding: 1.9rem 1.35rem 5.4rem 1.35rem;
+    min-height: auto;
+  }
+
+  .parchment-tulip {
+    width: 4.6rem;
+    right: 0.45rem;
+    bottom: 0.35rem;
+    opacity: 0.78;
+  }
+
+  .letter-signature {
+    padding-right: 4.3rem;
+  }
+
+  /* Scene 05: Final Bloom */
+  .scene-final {
+    padding: 2rem 0.9rem 3.2rem;
+  }
+
+  .final-overlay {
+    padding: 1.1rem 1rem;
+  }
+
+  .final-message {
+    font-size: clamp(1.95rem, 8.6vw, 2.9rem);
+  }
+}

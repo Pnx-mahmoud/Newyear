@@ -1,0 +1,108 @@
+/* ==========================================================================
+   THE LANGUAGE OF FLOWERS — Offline-First Local Font Declarations
+   Uses local() sources only so missing font files never cause 404 requests.
+   To bundle custom .woff2 fonts offline, place them in assets/fonts/ and
+   uncomment the @font-face templates at the bottom of this file.
+   ========================================================================== */
+
+@font-face {
+  font-family: "LOF Display";
+  src: local("Playfair Display"),
+       local("Cormorant Garamond"),
+       local("EB Garamond"),
+       local("Garamond"),
+       local("Palatino Linotype"),
+       local("Palatino"),
+       local("Georgia");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LOF Display";
+  src: local("Playfair Display Italic"),
+       local("Cormorant Garamond Italic"),
+       local("EB Garamond Italic"),
+       local("Garamond Italic"),
+       local("Palatino Linotype Italic"),
+       local("Palatino Italic"),
+       local("Georgia Italic");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LOF Serif";
+  src: local("Cormorant Garamond"),
+       local("EB Garamond"),
+       local("Garamond"),
+       local("Palatino Linotype"),
+       local("Palatino"),
+       local("Book Antiqua"),
+       local("Georgia");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LOF Serif";
+  src: local("Cormorant Garamond Italic"),
+       local("EB Garamond Italic"),
+       local("Garamond Italic"),
+       local("Palatino Linotype Italic"),
+       local("Palatino Italic"),
+       local("Georgia Italic");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LOF Mono";
+  src: local("JetBrains Mono"),
+       local("Cascadia Mono"),
+       local("Consolas"),
+       local("SF Mono"),
+       local("Menlo"),
+       local("DejaVu Sans Mono"),
+       local("Liberation Mono");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LOF Sans";
+  src: local("Inter"),
+       local("Poppins"),
+       local("Segoe UI"),
+       local("Roboto"),
+       local("Helvetica Neue"),
+       local("Arial");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+Optional local .woff2 font template (see assets/fonts/README.md):
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../assets/fonts/playfair-display-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/

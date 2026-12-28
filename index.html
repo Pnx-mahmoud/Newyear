@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Touch the glowing envelope to step inside.">
+  <meta name="theme-color" content="#100B13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Someone planted a little something for you &#x2726;">
+  <meta property="og:description" content="Touch the glowing envelope to step inside.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Someone planted a little something for you &#x2726;">
+  <meta name="twitter:description" content="Touch the glowing envelope to step inside.">
+  <title>THE LANGUAGE OF FLOWERS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100B13'/%3E%3Cpath d='M32 36v18' stroke='%238BBB92' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M32 48c-7 0-11-4-12-10 6 1 10 4 12 10zm0 0c7 0 11-4 12-10-6 1-10 4-12 10z' fill='%238BBB92'/%3E%3Cpath d='M32 14c-4 6-6 12-6 16a6 6 0 0 0 12 0c0-4-2-10-6-16z' fill='%23F0B9C6'/%3E%3Cpath d='M22 18c-2 8 1 16 10 18-4-5-6-12-10-18zm20 0c2 8-1 16-10 18 4-5 6-12 10-18z' fill='%23DB91A5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-scene="envelope">
+  <!-- Inline SVG filter for deckled parchment edges -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="deckle" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Full-Bleed Living Luminous Botanical World Canvas -->
+  <canvas id="garden-world" class="garden-world" aria-label="Interactive luminous dark botanical garden and sculpted rose bouquet glowing at night"></canvas>
+
+  <!-- Subtle organic film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Only persistent corner control: discreet breathing ambient sound bars -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient music" hidden>
+    <span class="music-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <!-- Primary local soundtrack (Adele — Lovesong) pre-buffered on Scene 01 with graceful ambient fallback -->
+  <audio id="ambient-audio" loop preload="auto">
+    <source src="Adele_-_Lovesong_(mp3.pm).mp3" type="audio/mpeg">
+    <source src="assets/audio/ambient.wav" type="audio/wav">
+  </audio>
+
+  <main id="app">
+    <!-- SCENE 01: THE ARRIVAL (LIVE CANVAS PARTICLE ENVELOPE WITH TULIP WAX SEAL) -->
+    <section id="scene-envelope" class="scene scene-envelope" data-scene="envelope" aria-labelledby="envelope-sr-title" hidden>
+      <h1 id="envelope-sr-title" class="sr-only scene-heading" tabindex="-1">Someone planted a little something for you</h1>
+
+      <!-- Accessible transparent hit zone over the live Canvas particle envelope -->
+      <button id="envelope-hitbox" class="envelope-hitbox" type="button" aria-label="Touch the glowing envelope to open it"></button>
+
+      <div id="envelope-footer" class="envelope-footer">
+        <p id="envelope-caption" class="envelope-caption">Someone planted a little something for you.</p>
+        <button id="open-envelope-btn" class="whisper-trigger whisper-trigger-primary" type="button">Touch to open</button>
+      </div>
+    </section>
+
+    <!-- SCENE 02 & 03: THE LIVING GARDEN & LUMINOUS BOUQUET -->
+    <section id="scene-garden" class="scene scene-garden" data-scene="garden" aria-labelledby="garden-title" hidden>
+      <header id="garden-header" class="garden-header sr-only">
+        <h1 id="garden-title" class="garden-title scene-heading" tabindex="-1">THE LANGUAGE OF FLOWERS</h1>
+        <p id="garden-subtitle" class="garden-subtitle">I grew this garden so the year could end with you in it.</p>
+      </header>
+
+      <footer id="garden-whispers-bar" class="garden-whispers-bar">
+        <div class="memory-status-row">
+          <p id="memory-counter" class="memory-counter" aria-live="polite" hidden></p>
+          <button id="relive-story-btn" class="relive-story-btn" type="button" hidden>&#x2726; Relive our story</button>
+        </div>
+        <div class="whisper-links">
+          <button id="garden-letter-btn" class="whisper-trigger whisper-trigger-pill" type="button">Read the letter</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- SCENE 04: THE PERSONAL LETTER (QUIET CANDLELIT PARCHMENT IN THE GARDEN) -->
+    <section id="scene-letter" class="scene scene-letter" data-scene="letter" aria-labelledby="letter-sr-title" hidden>
+      <h2 id="letter-sr-title" class="sr-only scene-heading" tabindex="-1">A personal letter</h2>
+
+      <article class="parchment" aria-label="Personal letter">
+        <!-- Delicate botanical tulip illustration along the right parchment edge (matching 04_The_Personal_Letter.png) -->
+        <svg class="parchment-tulip" viewBox="0 0 180 290" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pTulipPetal" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#6B1D39" />
+              <stop offset="55%" stop-color="#B8436A" />
+              <stop offset="100%" stop-color="#E69BB4" />
+            </linearGradient>
+            <linearGradient id="pTulipOuter" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#52162C" />
+              <stop offset="65%" stop-color="#9A3056" />
+              <stop offset="100%" stop-color="#D883A2" />
+            </linearGradient>
+            <linearGradient id="pTulipLeaf" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#3F6547" />
+              <stop offset="100%" stop-color="#7EA684" />
+            </linearGradient>
+          </defs>
+          <!-- Sweeping stem -->
+          <path d="M104 128 C100 180, 96 228, 92 284" fill="none" stroke="#4D7354" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+          <!-- Bud stem -->
+          <path d="M100 184 C122 152, 134 126, 144 96" fill="none" stroke="#5B8263" stroke-width="2.4" stroke-linecap="round" opacity="0.82" />
+          <!-- Sweeping tulip leaves -->
+          <path d="M97 248 C62 212, 34 178, 22 146 C48 164, 78 196, 98 232 Z" fill="url(#pTulipLeaf)" opacity="0.78" />
+          <path d="M95 258 C126 226, 148 196, 162 162 C138 182, 114 212, 95 244 Z" fill="url(#pTulipLeaf)" opacity="0.72" />
+          <!-- Small companion bud -->
+          <path d="M144 98 C134 86, 135 66, 147 56 C156 68, 155 88, 144 98 Z" fill="url(#pTulipOuter)" opacity="0.84" />
+          <!-- Main watercolor-ink tulip petals -->
+          <path d="M104 130 C76 118, 60 82, 68 48 C82 68, 96 92, 104 130 Z" fill="url(#pTulipOuter)" opacity="0.86" />
+          <path d="M104 130 C132 118, 146 80, 136 46 C122 68, 110 92, 104 130 Z" fill="url(#pTulipOuter)" opacity="0.86" />
+          <path d="M104 132 C78 112, 74 68, 103 34 C132 68, 128 112, 104 132 Z" fill="url(#pTulipPetal)" opacity="0.92" />
+          <!-- Delicate petal highlight veins -->
+          <path d="M103 122 C96 92, 97 64, 103 40" fill="none" stroke="#F6DCE4" stroke-width="1" opacity="0.45" />
+        </svg>
+
+        <div id="letter-sr-full" class="sr-only"></div>
+        <div id="letter-typed" class="letter-body-area" aria-hidden="true"></div>
+      </article>
+
+      <div class="letter-controls">
+        <button id="reveal-letter-btn" class="whisper-trigger" type="button">Reveal all</button>
+        <button id="letter-continue-btn" class="whisper-trigger whisper-trigger-primary" type="button" hidden>Step into the final bloom</button>
+      </div>
+    </section>
+
+    <!-- SCENE 05: THE FINAL COLLECTIVE BLOOM (SUBTLE NEW YEAR STARLIGHT) -->
+    <section id="scene-final" class="scene scene-final" data-scene="final" aria-labelledby="final-message" hidden>
+      <div class="final-overlay">
+        <p class="final-eyebrow">Happy New Year 2027</p>
+        <h2 id="final-message" class="final-message scene-heading" tabindex="-1">Stay with me.</h2>
+        <div id="final-actions" class="final-actions">
+          <button id="replay-btn" class="whisper-trigger whisper-trigger-pill" type="button">Begin again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cinematic Overlay Layer: Fireworks, Vignette & Letterbox Bars -->
+  <canvas id="cine" class="cine-canvas" aria-hidden="true"></canvas>
+  <div id="veil" class="cine-veil" aria-hidden="true"></div>
+  <div class="bar" id="barT" aria-hidden="true"></div>
+  <div class="bar" id="barB" aria-hidden="true"></div>
+
+  <!-- Interactive Gift Controls, Hanging Bouquet Tag, Typewriter & Moon Constellation -->
+  <div id="gift" class="gift-bar" role="toolbar" aria-label="Personal keepsakes" hidden></div>
+  <button id="tag" class="bouquet-tag" type="button" aria-label="Gift tag: for Basbossty" hidden>
+    <span class="tag-eyelet" aria-hidden="true"></span>
+    <span id="tag-text" class="tag-text">for Basbossty</span>
+  </button>
+  <div id="type" class="cinema-type" aria-live="polite"></div>
+  <button id="moonHit" class="moon-hit" type="button" aria-label="Touch the glowing moon" hidden></button>
+  <canvas id="stars" class="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- Keepsake / Secret / Promise Dialog -->
+  <div id="box" class="keepsake-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="btxt">
+    <div class="keepsake-card">
+      <img id="bimg" class="keepsake-img" alt="" hidden>
+      <div id="btxt" class="keepsake-text"></div>
+      <button id="bx" class="gb gb-close" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- Ultra-Minimal Floating Hover Whisper (Native Script + Language Name Only) -->
+  <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true" hidden>
+    <span id="hover-phrase" class="hover-phrase"></span>
+    <span id="hover-lang" class="hover-lang"></span>
+  </div>
+
+  <!-- Borderless Floating Poetic Note for Interactive Surrounding Tulips -->
+  <div id="garden-whisper" class="garden-whisper" role="status" aria-live="polite" hidden>
+    <p id="garden-whisper-text" class="garden-whisper-text"></p>
+  </div>
+
+  <!-- Luminous Golden Floating Memory Card for Hidden Date Flowers & Sky Constellation -->
+  <div id="memory-whisper" class="memory-whisper" role="status" aria-live="polite" hidden>
+    <span id="memory-whisper-eyebrow" class="memory-whisper-eyebrow"></span>
+    <p id="memory-whisper-date" class="memory-whisper-date"></p>
+    <p id="memory-whisper-sub" class="memory-whisper-sub"></p>
+  </div>
+
+  <!-- Ultra-Minimal Contextual Overlay Beside the Main Flower (No Separate Language Panel) -->
+  <div id="phrase-inscription" class="phrase-inscription" role="region" aria-label="Selected expression of love" hidden>
+    <p id="insc-phrase" class="insc-phrase"></p>
+    <p id="insc-translit" class="insc-translit" hidden></p>
+    <p id="insc-lang" class="insc-lang"></p>
+    <p id="insc-note" class="insc-note" hidden></p>
+    <div class="insc-links">
+      <button id="insc-prev-btn" class="whisper-trigger whisper-trigger-sm" type="button">Previous</button>
+      <span class="whisper-sep" aria-hidden="true">·</span>
+      <button id="insc-next-btn" class="whisper-trigger whisper-trigger-sm" type="button">Next</button>
+      <span class="whisper-sep" aria-hidden="true">·</span>
+      <button id="insc-close-btn" class="whisper-trigger whisper-trigger-sm" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- Noscript fallback -->
+  <noscript>
+    <div class="noscript-banner">
+      <p>THE LANGUAGE OF FLOWERS requires JavaScript to bloom. Please enable JavaScript and reload the page.</p>
+    </div>
+  </noscript>
+
+  <!-- Scripts (classic script tags, local offline-safe) -->
+  <script src="data/config.js"></script>
+  <script src="data/personalization.js"></script>
+  <script src="data/languages.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/botanical-world.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/envelope.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/final.js"></script>
+  <script src="js/cinema.js"></script>
+  <script src="js/testmode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
